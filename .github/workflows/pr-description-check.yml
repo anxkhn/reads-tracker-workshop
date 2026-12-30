@@ -9,8 +9,9 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Check PR description length
+        env:
+          DESCRIPTION: ${{ github.event.pull_request.body }}
         run: |
-          DESCRIPTION="${{ github.event.pull_request.body }}"
           LENGTH=${#DESCRIPTION}
           
           if [ -z "$DESCRIPTION" ]; then
